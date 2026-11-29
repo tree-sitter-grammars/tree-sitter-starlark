@@ -31,22 +31,22 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up tree-sitter
         uses: tree-sitter/setup-action/cli@v2
       - name: Clone Starlark repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: examples/starlark
           repository: bazelbuild/starlark
       - name: Run tests
-        uses: tree-sitter/parser-test-action@v2
+        uses: tree-sitter/parser-test-action@v3
         with:
           generate: false
           test-rust: true
       - name: Parse examples
         id: test
-        uses: tree-sitter/parse-action@v4
+        uses: tree-sitter/parse-action@v5
         with:
           files: |
             examples/**/*.bzl
