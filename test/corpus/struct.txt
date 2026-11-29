@@ -7,21 +7,20 @@ a = struct(x=123, y=false, z="hello")
 ---
 
 (module
-  (expression_statement
-    (assignment
+  (assignment
+    (identifier)
+    (call
       (identifier)
-      (call
-        (identifier)
-        (argument_list
-          (keyword_argument
-            (identifier)
-            (integer))
-          (keyword_argument
-            (identifier)
-            (identifier))
-          (keyword_argument
-            (identifier)
-            (string
-              (string_start)
-              (string_content)
-              (string_end))))))))
+      (argument_list
+        (keyword_argument
+          (identifier)
+          (integer))
+        (keyword_argument
+          (identifier)
+          (identifier))
+        (keyword_argument
+          (identifier)
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))))

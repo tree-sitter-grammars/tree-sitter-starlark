@@ -16,6 +16,22 @@ const Python = require('tree-sitter-python/grammar');
 module.exports = grammar(Python, {
   name: 'starlark',
 
+  reserved: {
+    // Python's keywords, without the ones that are not tokens in Starlark.
+    global: (_, original) => original.filter((word) => ![
+      'class',
+      'finally',
+      'from',
+      'global',
+      'import',
+      'is',
+      'nonlocal',
+      'raise',
+      'try',
+      'yield',
+    ].includes(word.value)),
+  },
+
   conflicts: (_, original) => original.filter((e) =>
     !(e.length == 2 && e[0].name == 'match_statement' && e[1].name == 'primary_expression'),
   ),
@@ -44,7 +60,7 @@ module.exports = grammar(Python, {
     // Starlark has no yield statements
     expression_statement: $ => choice(
       $.expression,
-      seq(commaSep1($.expression), optional(',')),
+      $.tuple_expression,
       $.assignment,
       $.augmented_assignment,
     ),
