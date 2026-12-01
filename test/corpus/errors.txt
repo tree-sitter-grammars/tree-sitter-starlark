@@ -21,10 +21,8 @@ def a(b):
     (ERROR
       (identifier))
     (block
-      (expression_statement
-        (string
-          (string_start)
-          (string_content)
-          (string_end)))
-      (expression_statement
-        (identifier)))))
+      (string
+        (string_start)
+        (string_content)
+        (string_end))
+      (identifier))))

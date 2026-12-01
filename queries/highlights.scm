@@ -157,7 +157,11 @@
 ] @string.escape
 
 ; doc-strings
-(expression_statement (string) @spell)
+(module
+  (string) @spell)
+
+(block
+  (string) @spell)
 
 ; Tokens
 
