@@ -1,4 +1,4 @@
-;;; Program structure
+; Program structure
 (module) @scope
 
 ; Function with parameters, defines parameters
@@ -27,62 +27,67 @@
 ; Function defines function and scope
 ((function_definition
   name: (identifier) @definition.function) @scope
- (#set! definition.function.scope "parent"))
+  (#set! definition.function.scope "parent"))
 
-;;; Loops
+; Loops
 ; not a scope!
 (for_statement
   left: (pattern_list
-          (identifier) @definition.var))
+    (identifier) @definition.var))
+
 (for_statement
   left: (tuple_pattern
-          (identifier) @definition.var))
+    (identifier) @definition.var))
+
 (for_statement
   left: (identifier) @definition.var)
 
 ; for in list comprehension
 (for_in_clause
   left: (identifier) @definition.var)
+
 (for_in_clause
   left: (tuple_pattern
-          (identifier) @definition.var))
+    (identifier) @definition.var))
+
 (for_in_clause
   left: (pattern_list
-          (identifier) @definition.var))
+    (identifier) @definition.var))
 
 (dictionary_comprehension) @scope
+
 (list_comprehension) @scope
+
 (set_comprehension) @scope
 
-;;; Assignments
+; Assignments
+(assignment
+  left: (identifier) @definition.var)
 
 (assignment
- left: (identifier) @definition.var)
+  left: (pattern_list
+    (identifier) @definition.var))
 
 (assignment
- left: (pattern_list
-   (identifier) @definition.var))
-(assignment
- left: (tuple_pattern
-   (identifier) @definition.var))
+  left: (tuple_pattern
+    (identifier) @definition.var))
 
 (assignment
- left: (attribute
-   (identifier)
-   (identifier) @definition.field))
+  left: (attribute
+    (identifier)
+    (identifier) @definition.field))
 
 ; Walrus operator  x := 1
 (named_expression
   (identifier) @definition.var)
 
-(as_pattern 
+(as_pattern
   alias: (as_pattern_target) @definition.var)
 
-;;; REFERENCES
+; REFERENCES
 (identifier) @reference
 
-;; Starlark-specific
-
+; Starlark-specific
 ; Loads
 ((call
   function: (identifier) @_fn
