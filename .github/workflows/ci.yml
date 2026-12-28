@@ -31,6 +31,7 @@ jobs:
         with:
           path: examples/starlark
           repository: bazelbuild/starlark
+          ref: a83fe3cff2932d3e52b9c6896a3d3f83434b2ad5
       - name: Run tests
         uses: tree-sitter/parser-test-action@v3
       - name: Parse examples
