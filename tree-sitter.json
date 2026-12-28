@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "starlark",
@@ -9,9 +10,9 @@
         "star"
       ],
       "highlights": "queries/highlights.scm",
-      "tags": "queries/tags.scm",
-      "locals": "queries/locals.scm",
       "injections": "queries/injections.scm",
+      "locals": "queries/locals.scm",
+      "tags": "queries/tags.scm",
       "injection-regex": "^starlark$"
     }
   ],
@@ -28,5 +29,15 @@
     "links": {
       "repository": "https://github.com/tree-sitter-grammars/tree-sitter-starlark"
     }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
   }
 }

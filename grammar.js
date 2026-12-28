@@ -11,9 +11,9 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const Python = require('tree-sitter-python/grammar');
+import Python from 'tree-sitter-python/grammar.js';
 
-module.exports = grammar(Python, {
+export default grammar(Python, {
   name: 'starlark',
 
   conflicts: (_, original) => original.filter((e) =>
@@ -189,7 +189,7 @@ module.exports = grammar(Python, {
   },
 });
 
-module.exports.PREC = Python.PREC;
+export const PREC = Python.PREC;
 
 /**
  * Creates a rule to match one or more of the rules separated by a comma
